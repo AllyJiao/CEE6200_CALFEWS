@@ -1,0 +1,92 @@
+
+========== HYDROLOGIC CLASSIFICATION ==========
+hydrologic_class
+Normal    55
+Wet       28
+Dry       28
+Name: count, dtype: int64
+
+Loading seed 1001: Baseline
+Warning: duplicate output names; using first occurrence
+
+Loading seed 1001: Rehab
+Warning: duplicate output names; using first occurrence
+
+Loading seed 1002: Baseline
+Warning: duplicate output names; using first occurrence
+
+Loading seed 1002: Rehab
+Warning: duplicate output names; using first occurrence
+
+========== DATA CHECK ==========
+Total node-day records: 1135204
+Negative flow records: 0
+
+========== CAPACITY CONSISTENCY ==========
+ seed scenario node  max_flow_cfs  capacity_cfs  max_utilization  above_capacity_days
+ 1001 Baseline  DLE      1625.000        1625.0            1.000                    0
+ 1001 Baseline  EXE      3427.000        3427.0            1.000                    0
+ 1001 Baseline  OFK      3797.000        3797.0            1.000                    0
+ 1001 Baseline  SFW      1532.341        1893.0            0.809                    0
+ 1001 Baseline  TPD      2868.795        2921.0            0.982                    0
+ 1001 Baseline  TUL      3796.460        3887.0            0.977                    0
+ 1001 Baseline  XVC      1399.234        1897.0            0.738                    0
+ 1001    Rehab  DLE      3372.070        3500.0            0.963                    0
+ 1001    Rehab  EXE      4500.000        4500.0            1.000                    0
+ 1001    Rehab  OFK      5000.000        5000.0            1.000                    0
+ 1001    Rehab  SFW      2500.000        2500.0            1.000                    0
+ 1001    Rehab  TPD      3999.695        4000.0            1.000                    0
+ 1001    Rehab  TUL      4999.248        5000.0            1.000                    0
+ 1001    Rehab  XVC      2426.985        2500.0            0.971                    0
+ 1002 Baseline  DLE      1625.000        1625.0            1.000                    0
+ 1002 Baseline  EXE      3427.000        3427.0            1.000                    0
+ 1002 Baseline  OFK      3797.000        3797.0            1.000                    0
+ 1002 Baseline  SFW      1549.640        1893.0            0.819                    0
+ 1002 Baseline  TPD      2869.509        2921.0            0.982                    0
+ 1002 Baseline  TUL      3787.152        3887.0            0.974                    0
+ 1002 Baseline  XVC      1400.187        1897.0            0.738                    0
+ 1002    Rehab  DLE      3374.551        3500.0            0.964                    0
+ 1002    Rehab  EXE      4500.000        4500.0            1.000                    0
+ 1002    Rehab  OFK      5000.000        5000.0            1.000                    0
+ 1002    Rehab  SFW      2500.000        2500.0            1.000                    0
+ 1002    Rehab  TPD      3999.707        4000.0            1.000                    0
+ 1002    Rehab  TUL      4983.891        5000.0            0.997                    0
+ 1002    Rehab  XVC      2443.876        2500.0            0.978                    0
+
+========== BASELINE NEAR-CAPACITY DAYS (%) ==========
+hydrologic_class   Dry  Normal    Wet
+node                                 
+OFK               0.09   10.31  36.72
+TUL               0.09    0.95   3.33
+EXE               0.00    1.42   9.68
+TPD               0.00    0.00   0.29
+DLE               0.02    3.20  18.21
+SFW               0.00    0.00   0.00
+XVC               0.00    0.00   0.00
+
+========== REHAB NEAR-CAPACITY DAYS (%) ==========
+hydrologic_class   Dry  Normal    Wet
+node                                 
+OFK               0.07    4.24  23.74
+TUL               0.07    2.91  19.30
+EXE               0.00    1.16   9.38
+TPD               0.00    0.00   0.86
+DLE               0.00    0.00   0.11
+SFW               0.01    0.33   4.83
+XVC               0.00    0.00   0.62
+
+========== REHAB FLOW ABOVE ORIGINAL CAPACITY (%) ==========
+hydrologic_class   Dry  Normal    Wet
+node                                 
+OFK               0.09    8.54  36.10
+TUL               0.09    7.37  33.48
+EXE               0.08    7.47  37.56
+TPD               0.00    2.09  15.50
+DLE               0.09    9.38  40.76
+SFW               0.05    1.15  10.62
+XVC               0.01    0.42   6.33
+
+========== ANALYSIS COMPLETE ==========
+Threshold: 0.95
+Number of evaluated locations: 7
+Results saved to: /home/fs01/wj253/CALFEWS-main/CEE6200_project/capacity_results

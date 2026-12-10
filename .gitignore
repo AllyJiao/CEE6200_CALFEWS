@@ -1,0 +1,41 @@
+*~
+~*
+*.swp
+.DS_Store
+*.pyc
+.idea
+*.bak
+__pycache__
+*/__pycache__
+build
+*/build
+save_address
+.ipynb*
+.vscode
+.venv*
+diff*
+Untitled.*
+*.html
+*/*.html
+profiling/*.stats
+profiling/*.txt
+out*.txt
+*_tmp.sh
+
+# Compiled files
+*.so
+*.o
+
+# Sensitive information
+.env
+
+# SLURM output logs
+*.out
+*.err
+
+# Large generated simulation files
+main_cy_init.pkl
+results.hdf5
+results_corrupt.hdf5
+
+slurm-*.out

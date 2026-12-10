@@ -1,0 +1,145 @@
+==============================================
+Preparing seed1003_baseline
+Seed: 1003
+Scenario: baseline_wy2017
+==============================================
+START seed1003_baseline
+scenario_name = "baseline_wy2017"
+model_mode = "simulation"					# sensitivity, validation, simulation, climate_ensemble
+short_test = "-1"
+seed = "1003"
+flow_input_type = "observations"				
+flow_input_source = "CDEC"		
+#######################################################
+Begin initialization...
+/home/fs01/wj253/CALFEWS-main/CEE6200_project/parallel_runs_1489763/seed1003_baseline/run_main_cy.py:59: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  a = main_cy_obj.initialize_py()
+/home/fs01/wj253/CALFEWS-main/CEE6200_project/parallel_runs_1489763/seed1003_baseline/run_main_cy.py:59: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  a = main_cy_obj.initialize_py()
+Initialization complete,  0:05:34.544173
+Begin simulation,  0:05:34.544280
+seed1003_baseline
+/home/fs01/wj253/calfews-venv/lib/python3.11/site-packages/numpy/core/fromnumeric.py:3504: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/home/fs01/wj253/calfews-venv/lib/python3.11/site-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/home/fs01/wj253/CALFEWS-main/CEE6200_project/parallel_runs_1489763/seed1003_baseline/run_main_cy.py:71: RuntimeWarning: divide by zero encountered in scalar divide
+  a = main_cy_obj.run_sim_py(start_time)
+/home/fs01/wj253/CALFEWS-main/CEE6200_project/parallel_runs_1489763/seed1003_baseline/run_main_cy.py:71: RuntimeWarning: invalid value encountered in scalar divide
+  a = main_cy_obj.run_sim_py(start_time)
+Year  1.0 ,  0:06:53.913305
+Year  2.0 ,  0:08:06.722806
+Year  3.0 ,  0:09:06.755680
+Year  4.0 ,  0:10:15.140700
+Year  5.0 ,  0:11:19.364309
+Year  6.0 ,  0:12:27.827087
+Year  7.0 ,  0:13:27.481901
+Year  8.0 ,  0:14:23.150856
+Year  9.0 ,  0:15:28.478399
+Year  10.0 ,  0:16:29.806115
+Year  11.0 ,  0:17:37.505775
+Year  12.0 ,  0:18:39.985500
+Year  13.0 ,  0:19:38.712758
+Year  14.0 ,  0:20:35.589195
+Year  15.0 ,  0:21:32.627747
+Year  16.0 ,  0:22:31.450992
+Year  17.0 ,  0:23:32.571474
+Year  18.0 ,  0:24:32.509696
+Year  19.0 ,  0:25:25.207981
+Year  20.0 ,  0:26:20.587610
+Year  21.0 ,  0:27:17.147301
+Year  22.0 ,  0:28:15.949820
+Year  23.0 ,  0:29:13.035965
+Year  24.0 ,  0:30:06.277867
+Year  25.0 ,  0:31:00.434399
+Year  26.0 ,  0:31:52.554394
+Year  27.0 ,  0:32:53.311891
+Year  28.0 ,  0:33:47.485567
+Year  29.0 ,  0:34:40.607671
+Year  30.0 ,  0:35:35.623935
+Year  31.0 ,  0:36:33.394730
+Year  32.0 ,  0:37:36.204648
+Year  33.0 ,  0:38:46.408383
+Year  34.0 ,  0:39:44.047149
+Year  35.0 ,  0:40:43.449534
+Year  36.0 ,  0:41:48.165612
+Year  37.0 ,  0:42:49.409740
+Year  38.0 ,  0:43:53.702775
+Year  39.0 ,  0:44:49.687525
+Year  40.0 ,  0:45:51.252995
+Year  41.0 ,  0:46:50.630528
+Year  42.0 ,  0:47:46.345169
+Year  43.0 ,  0:48:38.944971
+Year  44.0 ,  0:49:32.134524
+Year  45.0 ,  0:50:24.960089
+Year  46.0 ,  0:51:23.806365
+Year  47.0 ,  0:52:24.431455
+Year  48.0 ,  0:53:20.900666
+Year  49.0 ,  0:54:16.142288
+Year  50.0 ,  0:55:11.717538
+Year  51.0 ,  0:56:17.124119
+Year  52.0 ,  0:57:14.603818
+Year  53.0 ,  0:58:19.162417
+Year  54.0 ,  0:59:15.607268
+Year  55.0 ,  1:00:07.838816
+Year  56.0 ,  1:00:59.799542
+Year  57.0 ,  1:01:59.496648
+Year  58.0 ,  1:02:59.069715
+Year  59.0 ,  1:03:56.159558
+Year  60.0 ,  1:04:57.054343
+Year  61.0 ,  1:05:55.461626
+Year  62.0 ,  1:07:04.944394
+Year  63.0 ,  1:08:02.442841
+Year  64.0 ,  1:09:16.827402
+Year  65.0 ,  1:10:17.224529
+Year  66.0 ,  1:11:13.573170
+Year  67.0 ,  1:12:07.278992
+Year  68.0 ,  1:13:07.212100
+Year  69.0 ,  1:14:07.721790
+Year  70.0 ,  1:15:07.466918
+Year  71.0 ,  1:16:01.372300
+Year  72.0 ,  1:16:50.108782
+Year  73.0 ,  1:17:53.932980
+Year  74.0 ,  1:18:57.318625
+Year  75.0 ,  1:20:06.743223
+Year  76.0 ,  1:21:04.765449
+Year  77.0 ,  1:22:09.891726
+Year  78.0 ,  1:23:32.223145
+Year  79.0 ,  1:24:38.111455
+Year  80.0 ,  1:25:36.439463
+Year  81.0 ,  1:26:46.845987
+Year  82.0 ,  1:27:42.887675
+Year  83.0 ,  1:28:34.956545
+Year  84.0 ,  1:29:28.129177
+Year  85.0 ,  1:30:19.151880
+Year  86.0 ,  1:31:10.551726
+Year  87.0 ,  1:32:00.996022
+Year  88.0 ,  1:33:01.838329
+Year  89.0 ,  1:33:54.402212
+Year  90.0 ,  1:35:00.040573
+Year  91.0 ,  1:36:06.920325
+Year  92.0 ,  1:37:16.488120
+Year  93.0 ,  1:38:23.547742
+Year  94.0 ,  1:39:26.949889
+Year  95.0 ,  1:40:25.035536
+Year  96.0 ,  1:41:20.749587
+Year  97.0 ,  1:42:15.218591
+Year  98.0 ,  1:43:11.620578
+Year  99.0 ,  1:44:05.434569
+Year  100.0 ,  1:45:08.407535
+Year  101.0 ,  1:46:19.366181
+Year  102.0 ,  1:47:14.091793
+Year  103.0 ,  1:48:10.359610
+Year  104.0 ,  1:49:04.114012
+Year  105.0 ,  1:50:02.642019
+Year  106.0 ,  1:51:19.836517
+Year  107.0 ,  1:52:18.365424
+Year  108.0 ,  1:53:11.425800
+Year  109.0 ,  1:54:01.038279
+Year  110.0 ,  1:54:48.113622
+Year  111.0 ,  1:55:41.601672
+Simulation complete, 1:55:49.487843
+Objective calculation complete, 1:55:49.555316
+Data output complete, 1:59:11.813678
+CALFEWS finished seed1003_baseline
+ERROR: results.hdf5 not found for seed1003_baseline
