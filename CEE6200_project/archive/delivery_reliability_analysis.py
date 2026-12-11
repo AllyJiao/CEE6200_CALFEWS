@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-from calfews_plots import load_results
+from CEE6200_project.code.calfews_plots import load_results
 
 paths = {
     1001: (

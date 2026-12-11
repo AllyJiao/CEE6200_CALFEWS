@@ -1,14 +1,11 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-from calfews_plots import load_results
+from CEE6200_project.code.calfews_plots import load_results
 import numpy as np
 
 # Existing results
 delivery = pd.read_csv("annual_delivery_comparison.csv")
-
-base = load_results(
-    "results/historical_baseline/results.hdf5"
-)
+base = load_results("results/historical_baseline/results.hdf5")
 
 # Annual inflow: daily volume summed by water year
 inflow = base["millerton_Q"].resample("A-SEP").sum()
@@ -26,11 +23,7 @@ def classify(q):
         return "Wet"
     return "Normal"
 
-hydrology = pd.DataFrame({
-    "water_year": inflow.index,
-    "annual_inflow": inflow.values,
-    "hydrologic_class": inflow.apply(classify).values
-})
+hydrology = pd.DataFrame({ "water_year": inflow.index, "annual_inflow": inflow.values, "hydrologic_class": inflow.apply(classify).values})
 
 df = delivery.merge(hydrology, on="water_year", how="inner")
 df.to_csv("delivery_by_hydrologic_year.csv", index=False)
@@ -49,9 +42,6 @@ summary = (
 print(summary.to_string(index=False))
 summary.to_csv("hydrologic_year_summary.csv", index=False)
 
-
-
-
 order = ["Dry", "Normal", "Wet"]
 # Calculate the mean across the 5 stochastic realizations
 mean_by_class = (summary.groupby("hydrologic_class")["mean_change"].mean().reindex(order))
@@ -66,9 +56,7 @@ bars = ax.bar(x, mean_by_class.values, width=0.55, alpha=0.65, label="5-seed mea
 
 # Points = individual seed results
 for i, condition in enumerate(order):
-
     values = summary.loc[summary["hydrologic_class"] == condition, "mean_change"].values
-
     ax.scatter(np.repeat(i, len(values)), values, s=55, edgecolor="black", linewidth=0.8, zorder=3, label="Individual stochastic realization" if i == 0 else None)
 
 # Zero-effect reference line

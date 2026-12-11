@@ -1,7 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
-from calfews_plots import load_results
+from CEE6200_project.code.calfews_plots import load_results
 
 paths = {
     1001: (
@@ -51,11 +51,7 @@ for seed, (base_path, rehab_path) in paths.items():
 
 results = pd.concat(records, ignore_index=True)
 
-wide = results.pivot(
-    index=["seed", "water_year"],
-    columns="scenario",
-    values=["mean_storage", "end_storage", "flood_spill"]
-)
+wide = results.pivot(index=["seed", "water_year"], columns="scenario", values=["mean_storage", "end_storage", "flood_spill"])
 
 changes = pd.DataFrame(index=wide.index)
 
@@ -66,20 +62,11 @@ for metric in ["mean_storage", "end_storage", "flood_spill"]:
 
 changes = changes.reset_index()
 
-merged = delivery.merge(
-    changes,
-    on=["seed", "water_year"],
-    how="inner",
-    validate="one_to_one"
-)
-
+merged = delivery.merge(changes, on=["seed", "water_year"], how="inner", validate="one_to_one")
 merged.to_csv("millerton_tradeoff_results.csv", index=False)
 
 summary = (
-    merged.groupby(["seed", "hydrologic_class"])[
-        ["change", "mean_storage_change",
-         "end_storage_change", "flood_spill_change"]
-    ]
+    merged.groupby(["seed", "hydrologic_class"])[["change", "mean_storage_change", "end_storage_change", "flood_spill_change"]]
     .mean()
     .round(2)
 )

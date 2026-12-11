@@ -1,6 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-from calfews_plots import load_results
+from CEE6200_project.code.calfews_plots import load_results
 
 paths = {
     1001: (
@@ -31,18 +31,9 @@ for seed, (base_path, rehab_path) in paths.items():
         district = col.split("_friant")[0]
         water_class = "Class 1" if "_friant1_" in col else "Class 2"
 
-        # Select the last day of each water year
-        base_annual = base[col].resample("A-SEP").last()
-        rehab_annual = rehab[col].resample("A-SEP").last()
+        a, b = base[col].align(rehab[col], join="inner")
 
-        annual = pd.concat(
-            [base_annual, rehab_annual],
-            axis=1,
-            keys=["baseline", "rehab"],
-            join="inner"
-        ).dropna()
-
-        change = (annual["rehab"] - annual["baseline"]).mean()
+        change = (b - a).sum() / 111
 
         records.append({
             "seed": seed,
@@ -59,9 +50,10 @@ summary = (
     df.groupby(["district", "seed"])["annual_change"]
     .sum()
     .unstack()
+    .fillna(0)
 )
 
-summary["mean_change"] = summary[[1001, 1002]].mean(axis=1)
+summary["mean_change"] = summary.mean(axis=1)
 summary = summary.sort_values("mean_change")
 
 summary.to_csv("district_delivery_summary.csv")
@@ -76,7 +68,7 @@ plt.barh(
 )
 
 plt.axvline(0, color="black", linewidth=0.8)
-plt.xlabel("Mean annual delivery change (TAF/year)")
+plt.xlabel("Mean annual delivery change (model units/year)")
 plt.ylabel("District")
 plt.title("Distributional Impacts of FKC Rehabilitation")
 plt.tight_layout()

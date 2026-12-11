@@ -1,5 +1,5 @@
 import numpy as np
-from calfews_plots import load_results
+from CEE6200_project.code.calfews_plots import load_results
 
 paths = {
     "baseline_1001": "results/historical_baseline/results.hdf5",

@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 from pathlib import Path
-from calfews_plots import load_results
+from CEE6200_project.code.calfews_plots import load_results
 ROOT = Path(__file__).resolve().parent
 
 OUT = ROOT / "capacity_results"

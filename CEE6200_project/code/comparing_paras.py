@@ -10,15 +10,9 @@ with open(base_path + "FKC_properties__capacity_wy2017.json") as f:
 with open(base_path + "FKC_properties__capacity_rehab_full.json") as f:
     rehab = json.load(f)
 
-base = dict(zip(
-    baseline["capacity"]["node"],
-    baseline["capacity"]["normal"]
-))
+base = dict(zip(baseline["capacity"]["node"], baseline["capacity"]["normal"]))
 
-full = dict(zip(
-    rehab["capacity"]["node"],
-    rehab["capacity"]["normal"]
-))
+full = dict(zip(rehab["capacity"]["node"], rehab["capacity"]["normal"]))
 
 nodes = ["MIL", "OFK", "TUL", "EXE", "TPD", "DLE", "SFW", "XVC"]
 
@@ -31,35 +25,18 @@ width = 0.36
 
 fig, ax = plt.subplots(figsize=(10, 5.5))
 
-ax.bar(
-    x - width / 2, base_values, width,
-    label="Baseline (WY2017)",
-    color="#4472C4"
-)
+ax.bar(x - width / 2, base_values, width, label="Baseline (WY2017)", color="#4472C4")
 
-ax.bar(
-    x + width / 2, rehab_values, width,
-    label="Full Rehabilitation",
-    color="#ED7D31"
-)
+ax.bar(x + width / 2, rehab_values, width, label="Full Rehabilitation", color="#ED7D31")
 
 for i in range(len(nodes)):
-    ax.text(
-        x[i],
-        max(base_values[i], rehab_values[i]) + 140,
-        f"+{increase[i]:.1f}%",
-        ha="center",
-        fontsize=10
-    )
+    ax.text(x[i], max(base_values[i], rehab_values[i]) + 140, f"+{increase[i]:.1f}%", ha="center", fontsize=10)
 
 ax.set_xticks(x)
 ax.set_xticklabels(nodes, fontsize=11)
 ax.set_ylabel("Conveyance Capacity (model units)", fontsize=12)
 ax.set_xlabel("FKC Node", fontsize=12)
-ax.set_title(
-    "Friant–Kern Canal Capacity: Baseline vs. Rehabilitation",
-    fontsize=14
-)
+ax.set_title("Friant–Kern Canal Capacity: Baseline vs. Rehabilitation", fontsize=14)
 
 ax.set_ylim(0, 6500)
 ax.legend(frameon=False)
